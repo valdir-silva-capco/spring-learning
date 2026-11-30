@@ -66,4 +66,12 @@ public class HelloController {
     public List<Person> getPeople() {
         return personService.getAllPeople();
     }
+
+    @GetMapping ("/people/search")
+    public Person findByName(
+        @RequestParam String name
+    ) {
+        return personService.getByName(name)
+            .orElseThrow(() -> new RuntimeException("Person not found"));
+    }
 }

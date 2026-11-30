@@ -6,6 +6,7 @@ import com.valdir.spring_learning.service.PersonService;
 import com.valdir.spring_learning.repository.PersonRepository;
 
 import java.util.List;
+import java.util.Optional;
 
 @Service
 public class PersonServiceImpl implements PersonService {
@@ -24,5 +25,10 @@ public class PersonServiceImpl implements PersonService {
     @Override
     public List<Person> getAllPeople() {
         return personRepository.findAll();
+    }
+
+    @Override
+    public Optional<Person> getByName(String name) {
+        return personRepository.findByName(name);
     }
 }
