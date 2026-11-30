@@ -12,5 +12,6 @@ GET http://localhost:8080/people
 Content-Type: application/json
 
 ###
-GET http://localhost:8080/people/search?name=Valdir Teste
+
+GET http://localhost:8080/people/search?name=Valdir
 Content-Type: application/json

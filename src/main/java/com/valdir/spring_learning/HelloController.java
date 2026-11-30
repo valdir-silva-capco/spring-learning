@@ -2,6 +2,8 @@ package com.valdir.spring_learning;
 
 import java.util.List;
 
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -55,21 +57,20 @@ public class HelloController {
         return "Searching user: " + name + ", Age: " + age;
     }
 
-    @GetMapping ("/person") 
-    public Person getPerson() {
-        return new Person("John", 30);
-    }
-
-    @PostMapping ("/person")
-    public PersonResponse createPerson(
-        @RequestBody @Valid PersonRequest request
+    @PostMapping ("/people")
+    public ResponseEntity<PersonResponse> createPerson(
+        @Valid
+        @RequestBody PersonRequest request
     ) {
-        return personService.createPerson(request);
+        PersonResponse response = personService.createPerson(request);
+        return ResponseEntity
+                .status(HttpStatus.CREATED)
+                .body(response);
     }
 
     @GetMapping ("/people")
-    public List<Person> getPeople() {
-        return personService.getAllPeople();
+    public ResponseEntity<List<Person>> getPeople() {
+        return ResponseEntity.ok(personService.getAllPeople());
     }
 
     @GetMapping ("/people/search")
