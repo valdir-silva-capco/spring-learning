@@ -4,11 +4,11 @@ import org.springframework.stereotype.Service;
 import com.valdir.spring_learning.Person;
 import com.valdir.spring_learning.dto.PersonRequest;
 import com.valdir.spring_learning.dto.PersonResponse;
+import com.valdir.spring_learning.exception.PersonNotFoundException;
 import com.valdir.spring_learning.service.PersonService;
 import com.valdir.spring_learning.repository.PersonRepository;
 
 import java.util.List;
-import java.util.Optional;
 
 @Service
 public class PersonServiceImpl implements PersonService {
@@ -41,7 +41,11 @@ public class PersonServiceImpl implements PersonService {
     }
 
     @Override
-    public Optional<Person> getByName(String name) {
-        return personRepository.findByName(name);
+    public Person getByName(String name) {
+        return personRepository
+                .findByName(name)
+                .orElseThrow(() -> new PersonNotFoundException(
+                    "Person with name " + name + " not found"
+                ));
     }
 }

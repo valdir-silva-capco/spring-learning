@@ -76,7 +76,6 @@ public class HelloController {
     public Person findByName(
         @RequestParam String name
     ) {
-        return personService.getByName(name)
-            .orElseThrow(() -> new RuntimeException("Person not found"));
+        return personService.getByName(name);
     }
 }

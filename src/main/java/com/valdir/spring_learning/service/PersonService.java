@@ -5,11 +5,10 @@ import com.valdir.spring_learning.dto.PersonRequest;
 import com.valdir.spring_learning.dto.PersonResponse;
 
 import java.util.List;
-import java.util.Optional;
 
 public interface PersonService {
     PersonResponse createPerson(PersonRequest request);
     List<Person> getAllPeople();
-    Optional<Person> getByName(String name);
+    Person getByName(String name);
 }
  
