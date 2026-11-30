@@ -2,8 +2,8 @@ POST http://localhost:8080/person
 Content-Type: application/json
 
 {
-  "name": "Valdir Teste",
-  "age": 45
+  "name": "Jane Doe",
+  "age": 28
 }
 
 ### 

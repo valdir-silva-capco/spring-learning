@@ -13,6 +13,8 @@ import com.valdir.spring_learning.dto.PersonRequest;
 import com.valdir.spring_learning.dto.PersonResponse;
 import com.valdir.spring_learning.service.PersonService;
 
+import jakarta.validation.Valid;
+
 @RestController 
 public class HelloController {
 
@@ -60,7 +62,7 @@ public class HelloController {
 
     @PostMapping ("/person")
     public PersonResponse createPerson(
-        @RequestBody PersonRequest request
+        @RequestBody @Valid PersonRequest request
     ) {
         return personService.createPerson(request);
     }
