@@ -1,0 +1,15 @@
+services:
+
+  postgres:
+
+    image: postgres:17
+
+    container_name: spring-learning-postgres
+
+    environment:
+      POSTGRES_DB: spring_learning
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+
+    ports:
+      - "5432:5432"
