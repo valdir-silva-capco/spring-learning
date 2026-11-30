@@ -24,8 +24,8 @@ public class PersonServiceImpl implements PersonService {
     @Override 
     public PersonResponse createPerson(PersonRequest request) {
         Person person = new Person(
-            request.getName(),
-            request.getAge()
+            request.name(),
+            request.age()
         );
 
         Person savedPerson = personRepository.save(person);
