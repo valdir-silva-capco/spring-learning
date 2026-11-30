@@ -64,10 +64,6 @@ public class HelloController {
 
     @GetMapping ("/people")
     public List<Person> getPeople() {
-        return List.of(
-            new Person("Alice", 25),
-            new Person("Bob", 28),
-            new Person("Charlie", 32)
-        );
+        return personService.getAllPeople();
     }
 }

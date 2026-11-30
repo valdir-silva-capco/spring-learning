@@ -5,3 +5,8 @@ Content-Type: application/json
   "name": "Valdir Teste",
   "age": 38
 }
+
+### 
+
+GET http://localhost:8080/people
+Content-Type: application/json
