@@ -3,7 +3,7 @@ package com.valdir.spring_learning.service.impl;
 import org.springframework.stereotype.Service;
 import com.valdir.spring_learning.Person;
 import com.valdir.spring_learning.service.PersonService;
-import com.valdir.spring_learning.service.PersonRepository;
+import com.valdir.spring_learning.repository.PersonRepository;
 
 import java.util.List;
 
