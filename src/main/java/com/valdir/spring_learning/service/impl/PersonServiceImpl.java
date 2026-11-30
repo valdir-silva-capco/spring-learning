@@ -1,5 +1,7 @@
 package com.valdir.spring_learning.service.impl;
 
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import com.valdir.spring_learning.Person;
 import com.valdir.spring_learning.dto.PersonRequest;
@@ -48,4 +50,15 @@ public class PersonServiceImpl implements PersonService {
                     "Person with name " + name + " not found"
                 ));
     }
+
+    @Override
+    public Page<PersonResponse> getPeople(Pageable pageable) {
+        return personRepository.findAll(pageable)
+                .map(person -> new PersonResponse(
+                    person.getId(),
+                    person.getName(),
+                    person.getAge()
+                ));
+    }
+
 }

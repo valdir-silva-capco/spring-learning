@@ -2,6 +2,8 @@ package com.valdir.spring_learning;
 
 import java.util.List;
 
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -69,8 +71,10 @@ public class HelloController {
     }
 
     @GetMapping ("/people")
-    public ResponseEntity<List<Person>> getPeople() {
-        return ResponseEntity.ok(personService.getAllPeople());
+    public ResponseEntity<Page<PersonResponse>> getPeople(
+        Pageable pageable
+    ) {
+        return ResponseEntity.ok(personService.getPeople(pageable));
     }
 
     @GetMapping ("/people/search")
