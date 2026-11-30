@@ -8,6 +8,8 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
+
+import com.valdir.spring_learning.dto.PersonResponse;
 import com.valdir.spring_learning.service.PersonService;
 
 @RestController 
@@ -56,10 +58,10 @@ public class HelloController {
     }
 
     @PostMapping ("/person")
-    public Person createPerson(
-        @RequestBody Person person
+    public PersonResponse createPerson(
+        @RequestBody Person request
     ) {
-        return personService.createPerson(person);
+        return personService.createPerson(request);
     }
 
     @GetMapping ("/people")

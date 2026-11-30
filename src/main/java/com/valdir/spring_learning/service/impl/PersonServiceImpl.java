@@ -2,6 +2,8 @@ package com.valdir.spring_learning.service.impl;
 
 import org.springframework.stereotype.Service;
 import com.valdir.spring_learning.Person;
+import com.valdir.spring_learning.dto.PersonRequest;
+import com.valdir.spring_learning.dto.PersonResponse;
 import com.valdir.spring_learning.service.PersonService;
 import com.valdir.spring_learning.repository.PersonRepository;
 
@@ -18,8 +20,19 @@ public class PersonServiceImpl implements PersonService {
     }
 
     @Override 
-    public Person createPerson(Person person) {
-        return personRepository.save(person);
+    public PersonResponse createPerson(PersonRequest request) {
+        Person person = new Person(
+            request.getName(),
+            request.getAge()
+        );
+
+        Person savedPerson = personRepository.save(person);
+        
+        return new PersonResponse(
+            savedPerson.getId(),
+            savedPerson.getName(),
+            savedPerson.getAge()
+        );
     }
 
     @Override
