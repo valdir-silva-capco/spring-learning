@@ -3,9 +3,10 @@ package com.valdir.spring_learning.service.impl;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
-import com.valdir.spring_learning.Person;
+
 import com.valdir.spring_learning.dto.PersonRequest;
 import com.valdir.spring_learning.dto.PersonResponse;
+import com.valdir.spring_learning.entity.Person;
 import com.valdir.spring_learning.exception.PersonNotFoundException;
 import com.valdir.spring_learning.service.PersonService;
 import com.valdir.spring_learning.repository.PersonRepository;

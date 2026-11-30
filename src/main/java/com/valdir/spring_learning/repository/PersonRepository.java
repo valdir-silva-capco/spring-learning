@@ -1,7 +1,8 @@
 package com.valdir.spring_learning.repository;
 
-import com.valdir.spring_learning.Person;
 import org.springframework.data.jpa.repository.JpaRepository;
+
+import com.valdir.spring_learning.entity.Person;
 
 import java.util.Optional;
 

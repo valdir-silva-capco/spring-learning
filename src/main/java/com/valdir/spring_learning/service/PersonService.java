@@ -1,8 +1,8 @@
 package com.valdir.spring_learning.service;
 
-import com.valdir.spring_learning.Person;
 import com.valdir.spring_learning.dto.PersonRequest;
 import com.valdir.spring_learning.dto.PersonResponse;
+import com.valdir.spring_learning.entity.Person;
 
 import java.util.List;
 

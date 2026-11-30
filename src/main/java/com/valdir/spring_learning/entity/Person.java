@@ -1,9 +1,8 @@
-package com.valdir.spring_learning;
+package com.valdir.spring_learning.entity;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
+import java.util.*;
+
+import jakarta.persistence.*;
 
 @Entity
 public class Person {
@@ -14,6 +13,9 @@ public class Person {
 
     private String name;
     private int age;
+
+    @OneToMany(cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<Address> addresses = new ArrayList<>();
 
     public Person() {
     }
