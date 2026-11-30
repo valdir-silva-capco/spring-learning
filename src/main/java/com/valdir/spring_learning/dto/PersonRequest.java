@@ -1,8 +1,6 @@
 package com.valdir.spring_learning.dto;
 
-import jakarta.validation.constraints.Max;
-import jakarta.validation.constraints.Min;
-import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.*;
 
 public record PersonRequest (
     @NotBlank(message = "Name is required")
