@@ -14,7 +14,11 @@ public class Person {
     private String name;
     private int age;
 
-    @OneToMany(cascade = CascadeType.ALL, orphanRemoval = true)
+    @OneToMany(
+        mappedBy = "person",
+        cascade = CascadeType.ALL,
+        orphanRemoval = true
+    )
     private List<Address> addresses = new ArrayList<>();
 
     public Person() {
@@ -43,5 +47,23 @@ public class Person {
 
     public Long getId() {
         return id;
+    }
+
+    public void addAddress(
+        Address address
+    ) {
+        addresses.add(address);
+        address.setPerson(this);
+    }
+
+    public void removeAddress(
+        Address address
+    ) {
+        addresses.remove(address);
+        address.setPerson(null);
+    }
+
+    public List<Address> getAddresses() {
+        return addresses;
     }
 }

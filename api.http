@@ -1,17 +1,17 @@
-POST http://localhost:8080/person
+POST http://localhost:8080/people
 Content-Type: application/json
 
 {
-  "name": "Jane Doe",
-  "age": -28
+  "name": "Jhon Doe",
+  "age": 35
 }
 
 ### 
 
-GET http://localhost:8080/people?page=0&size=2
+GET http://localhost:8080/people?page=0&size=5
 Content-Type: application/json
 
 ###
 
-GET http://localhost:8080/people/search?name=Valdir Teste
+GET http://localhost:8080/people/search?name=Jhon Doe
 Content-Type: application/json

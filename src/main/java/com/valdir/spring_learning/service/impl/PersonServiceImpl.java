@@ -6,6 +6,7 @@ import org.springframework.stereotype.Service;
 
 import com.valdir.spring_learning.dto.PersonRequest;
 import com.valdir.spring_learning.dto.PersonResponse;
+import com.valdir.spring_learning.entity.Address;
 import com.valdir.spring_learning.entity.Person;
 import com.valdir.spring_learning.exception.PersonNotFoundException;
 import com.valdir.spring_learning.service.PersonService;
@@ -27,6 +28,15 @@ public class PersonServiceImpl implements PersonService {
         Person person = new Person(
             request.name(),
             request.age()
+        );
+
+        person.addAddress(
+            new Address("Av. Paulista")
+        );
+            
+            
+        person.addAddress(
+            new Address("Rua Augusta")
         );
 
         Person savedPerson = personRepository.save(person);
