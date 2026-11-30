@@ -9,6 +9,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 
+import com.valdir.spring_learning.dto.PersonRequest;
 import com.valdir.spring_learning.dto.PersonResponse;
 import com.valdir.spring_learning.service.PersonService;
 
@@ -59,7 +60,7 @@ public class HelloController {
 
     @PostMapping ("/person")
     public PersonResponse createPerson(
-        @RequestBody Person request
+        @RequestBody PersonRequest request
     ) {
         return personService.createPerson(request);
     }
