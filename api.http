@@ -15,3 +15,7 @@ Content-Type: application/json
 
 GET http://localhost:8080/people/search?name=Jhon Doe
 Content-Type: application/json
+
+###
+GET http://localhost:8080/people/lazy
+Content-Type: application/json

@@ -17,7 +17,8 @@ public class Person {
     @OneToMany(
         mappedBy = "person",
         cascade = CascadeType.ALL,
-        orphanRemoval = true
+        orphanRemoval = true,
+        fetch = FetchType.LAZY
     )
     private List<Address> addresses = new ArrayList<>();
 

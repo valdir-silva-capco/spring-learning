@@ -7,6 +7,9 @@ import com.valdir.spring_learning.dto.*;
 import com.valdir.spring_learning.entity.*;
 import com.valdir.spring_learning.exception.PersonNotFoundException;
 import com.valdir.spring_learning.service.PersonService;
+
+import jakarta.transaction.Transactional;
+
 import com.valdir.spring_learning.repository.PersonRepository;
 
 import java.util.List;
@@ -69,4 +72,16 @@ public class PersonServiceImpl implements PersonService {
                 ));
     }
 
+    @Transactional 
+    public void testLazyLoading() {
+        List<Person> people = personRepository.findAll();
+
+        System.out.println("People count: " + people.size());
+
+        people.forEach(person ->
+                System.out.println(
+                        person.getAddresses().size()
+                )
+        );
+    }
 }

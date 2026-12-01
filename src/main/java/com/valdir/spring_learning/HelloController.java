@@ -74,4 +74,10 @@ public class HelloController {
     ) {
         return personService.getByName(name);
     }
+
+    @GetMapping ("/people/lazy")
+    public void testLazyLoading(
+    ) {
+        personService.testLazyLoading();
+    }
 }

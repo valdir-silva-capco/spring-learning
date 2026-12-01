@@ -13,5 +13,6 @@ public interface PersonService {
     List<Person> getAllPeople();
     Person getByName(String name);
     Page<PersonResponse> getPeople(Pageable pageable);
+    void testLazyLoading();
 }
  
