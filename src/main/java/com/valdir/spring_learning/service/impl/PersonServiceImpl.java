@@ -24,7 +24,10 @@ public class PersonServiceImpl implements PersonService {
     }
 
     @Override 
-    public PersonResponse createPerson(PersonRequest request) {
+    @Transactional 
+    public PersonResponse createPerson(
+        PersonRequest request
+    ) {
         Person person = new Person(
             request.name(),
             request.age()
