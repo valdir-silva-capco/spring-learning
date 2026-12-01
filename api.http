@@ -19,3 +19,7 @@ Content-Type: application/json
 ###
 GET http://localhost:8080/api/people/lazy
 Content-Type: application/json
+
+###
+GET http://localhost:8080/api/people/adults?age=30
+Content-Type: application/json

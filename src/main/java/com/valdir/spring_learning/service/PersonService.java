@@ -14,5 +14,6 @@ public interface PersonService {
     Person getByName(String name);
     Page<PersonResponse> getPeople(Pageable pageable);
     void testLazyLoading();
+    List<PersonResponse> findAdults(Integer age);
 }
  

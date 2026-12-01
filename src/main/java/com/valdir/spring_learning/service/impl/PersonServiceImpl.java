@@ -44,11 +44,7 @@ public class PersonServiceImpl implements PersonService {
 
         Person savedPerson = personRepository.save(person);
         
-        return new PersonResponse(
-            savedPerson.getId(),
-            savedPerson.getName(),
-            savedPerson.getAge()
-        );
+        return toResponse(savedPerson);
     }
 
     @Override
@@ -68,11 +64,7 @@ public class PersonServiceImpl implements PersonService {
     @Override
     public Page<PersonResponse> getPeople(Pageable pageable) {
         return personRepository.findAll(pageable)
-                .map(person -> new PersonResponse(
-                    person.getId(),
-                    person.getName(),
-                    person.getAge()
-                ));
+                    .map(this::toResponse);
     }
 
     @Transactional 
@@ -85,6 +77,25 @@ public class PersonServiceImpl implements PersonService {
                 System.out.println(
                         person.getAddresses().size()
                 )
+        );
+    }
+
+    @Override
+    public List<PersonResponse> findAdults(Integer age) {
+        return personRepository
+                .findAdults(age)
+                .stream()
+                .map(this::toResponse)
+                .toList();
+    }
+
+    private PersonResponse toResponse(
+        Person person
+    ) {
+        return new PersonResponse(
+            person.getId(),
+            person.getName(),
+            person.getAge()
         );
     }
 }

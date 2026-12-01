@@ -1,5 +1,7 @@
 package com.valdir.spring_learning.controller;
 
+import java.util.List;
+
 import org.springframework.data.domain.*;
 import org.springframework.http.*;
 import org.springframework.web.bind.annotation.*;
@@ -80,5 +82,12 @@ public class PersonController {
     public void testLazyLoading(
     ) {
         personService.testLazyLoading();
+    }
+
+    @GetMapping("/people/adults")
+    public ResponseEntity<List<PersonResponse>> getAdults(
+        @RequestParam Integer age
+    ) {
+        return ResponseEntity.ok(personService.findAdults(age));
     }
 }
