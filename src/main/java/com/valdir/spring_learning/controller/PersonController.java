@@ -1,4 +1,4 @@
-package com.valdir.spring_learning;
+package com.valdir.spring_learning.controller;
 
 import org.springframework.data.domain.*;
 import org.springframework.http.*;
@@ -11,11 +11,12 @@ import com.valdir.spring_learning.service.PersonService;
 import jakarta.validation.Valid;
 
 @RestController 
-public class HelloController {
+@RequestMapping ("/api")
+public class PersonController {
 
     private final PersonService personService;
 
-    public HelloController(PersonService personService) {
+    public PersonController(PersonService personService) {
         this.personService = personService;
     }
 

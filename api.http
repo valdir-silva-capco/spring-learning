@@ -1,4 +1,4 @@
-POST http://localhost:8080/people
+POST http://localhost:8080/api/people
 Content-Type: application/json
 
 {
@@ -8,14 +8,14 @@ Content-Type: application/json
 
 ### 
 
-GET http://localhost:8080/people?page=0&size=5
+GET http://localhost:8080/api/people?page=0&size=5
 Content-Type: application/json
 
 ###
 
-GET http://localhost:8080/people/search?name=Jhon Doe
+GET http://localhost:8080/api/people/search?name=Jhon Doe
 Content-Type: application/json
 
 ###
-GET http://localhost:8080/people/lazy
+GET http://localhost:8080/api/people/lazy
 Content-Type: application/json

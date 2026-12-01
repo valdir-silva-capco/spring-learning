@@ -6,11 +6,11 @@ import org.springframework.stereotype.Service;
 import com.valdir.spring_learning.dto.*;
 import com.valdir.spring_learning.entity.*;
 import com.valdir.spring_learning.exception.PersonNotFoundException;
-import com.valdir.spring_learning.service.PersonService;
 
 import jakarta.transaction.Transactional;
 
 import com.valdir.spring_learning.repository.PersonRepository;
+import com.valdir.spring_learning.service.PersonService;
 
 import java.util.List;
 
